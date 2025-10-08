@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Kerala Polytechnic Placement Management System
 
 A comprehensive Django web application for managing placement activities across 53+ polytechnic colleges in Kerala with a single Placement Officer managing all operations.
@@ -114,3 +115,6 @@ python3 manage.py test
 python3 manage.py createsuperuser
 python3 manage.py makemigrations
 python3 manage.py migrate
+=======
+# majorprojectfinal2025
+>>>>>>> f5cf4b782da70e6383c158b0bd0d152bc7292757
