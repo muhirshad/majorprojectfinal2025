@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Company{% endblock %}
+
+{% block content %}
+<h2 class="mb-4"><i class="fas fa-plus-circle"></i> Add New Company</h2>
+
+<div class="card">
+    <div class="card-body">
+        <form method="POST">
+            {% csrf_token %}
+            
+            <h5 class="mb-3"><i class="fas fa-building"></i> Company Details</h5>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    {{ form.company_name.label_tag }}
+                    {{ form.company_name }}
+                    {% if form.company_name.errors %}
+                        <div class="text-danger">{{ form.company_name.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="col-md-6 mb-3">
+                    {{ form.job_title.label_tag }}
+                    {{ form.job_title }}
+                    {% if form.job_title.errors %}
+                        <div class="text-danger">{{ form.job_title.errors }}</div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                {{ form.job_description.label_tag }}
+                {{ form.job_description }}
+                {% if form.job_description.errors %}
+                    <div class="text-danger">{{ form.job_description.errors }}</div>
+                {% endif %}
+            </div>
+            
+            <hr>
+            
+            <h5 class="mb-3"><i class="fas fa-clipboard-check"></i> Eligibility Criteria</h5>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    {{ form.eligible_branches.label_tag }}
+                    {{ form.eligible_branches }}
+                    <small class="form-text text-muted">e.g., computer,it,electronics</small>
+                    {% if form.eligible_branches.errors %}
+                        <div class="text-danger">{{ form.eligible_branches.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="col-md-4 mb-3">
+                    {{ form.minimum_cgpa.label_tag }}
+                    {{ form.minimum_cgpa }}
+                    {% if form.minimum_cgpa.errors %}
+                        <div class="text-danger">{{ form.minimum_cgpa.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Papers Cleared Requirement</label>
+                    <div class="form-check">
+                        {{ form.papers_cleared_required }}
+                        <label class="form-check-label" for="{{ form.papers_cleared_required.id_for_label }}">
+                            All papers must be cleared
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <hr>
+            
+            <h5 class="mb-3"><i class="fas fa-briefcase"></i> Job Details</h5>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    {{ form.package_offered.label_tag }}
+                    {{ form.package_offered }}
+                    {% if form.package_offered.errors %}
+                        <div class="text-danger">{{ form.package_offered.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="col-md-6 mb-3">
+                    {{ form.job_location.label_tag }}
+                    {{ form.job_location }}
+                    {% if form.job_location.errors %}
+                        <div class="text-danger">{{ form.job_location.errors }}</div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <hr>
+            
+            <h5 class="mb-3"><i class="fas fa-calendar"></i> Important Dates</h5>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    {{ form.registration_deadline.label_tag }}
+                    {{ form.registration_deadline }}
+                    {% if form.registration_deadline.errors %}
+                        <div class="text-danger">{{ form.registration_deadline.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="col-md-6 mb-3">
+                    {{ form.interview_date.label_tag }}
+                    {{ form.interview_date }}
+                    {% if form.interview_date.errors %}
+                        <div class="text-danger">{{ form.interview_date.errors }}</div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                <div class="form-check">
+                    {{ form.is_active }}
+                    <label class="form-check-label" for="{{ form.is_active.id_for_label }}">
+                        Active (Students can register)
+                    </label>
+                </div>
+            </div>
+            
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-success">
+                    <i class="fas fa-save"></i> Add Company
+                </button>
+                <a href="{% url 'placements:company_list' %}" class="btn btn-secondary">
+                    <i class="fas fa-times"></i> Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

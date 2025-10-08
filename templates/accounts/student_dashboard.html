@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+
+{% block title %}Student Dashboard{% endblock %}
+
+{% block content %}
+<h2 class="mb-4"><i class="fas fa-tachometer-alt"></i> Student Dashboard</h2>
+
+<!-- Student Profile Card -->
+<div class="card mb-4">
+    <div class="card-header bg-info text-white">
+        <h5><i class="fas fa-user"></i> My Profile</h5>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <p><strong>PRN:</strong> {{ student.prn_number }}</p>
+                <p><strong>Name:</strong> {{ student.full_name }}</p>
+                <p><strong>College:</strong> {{ student.college.name }}</p>
+                <p><strong>Branch:</strong> {{ student.get_branch_display }}</p>
+            </div>
+            <div class="col-md-6">
+                <p><strong>Mobile:</strong> {{ student.mobile }}</p>
+                <p><strong>Email:</strong> {{ user.email }}</p>
+                <p><strong>CGPA:</strong> {{ student.total_cgpa }}</p>
+                <p><strong>Papers Cleared:</strong> 
+                    {% if student.all_papers_cleared %}
+                        <span class="badge bg-success">Yes</span>
+                    {% else %}
+                        <span class="badge bg-warning">No</span>
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Available Companies -->
+<div class="card mb-4">
+    <div class="card-header bg-primary text-white">
+        <h5><i class="fas fa-building"></i> Available Placement Opportunities</h5>
+    </div>
+    <div class="card-body">
+        {% if eligible_companies %}
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Company</th>
+                            <th>Job Title</th>
+                            <th>Package</th>
+                            <th>Minimum CGPA</th>
+                            <th>Deadline</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in eligible_companies %}
+                            <tr>
+                                <td>{{ item.company.company_name }}</td>
+                                <td>{{ item.company.job_title }}</td>
+                                <td>{{ item.company.package_offered|default:"Not specified" }}</td>
+                                <td>{{ item.company.minimum_cgpa }}</td>
+                                <td>{{ item.company.registration_deadline }}</td>
+                                <td>
+                                    {% if item.is_registered %}
+                                        <span class="badge bg-success">Registered</span>
+                                    {% else %}
+                                        <a href="{% url 'placements:register_for_company' item.company.id %}" 
+                                           class="btn btn-sm btn-primary">
+                                            <i class="fas fa-clipboard-check"></i> Register
+                                        </a>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="text-muted">No placement opportunities available at the moment.</p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- My Registrations -->
+<div class="card">
+    <div class="card-header bg-success text-white">
+        <h5><i class="fas fa-clipboard-list"></i> My Registrations</h5>
+    </div>
+    <div class="card-body">
+        {% if my_registrations %}
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Company</th>
+                            <th>Job Title</th>
+                            <th>Status</th>
+                            <th>Registered On</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for reg in my_registrations %}
+                            <tr>
+                                <td>{{ reg.company.company_name }}</td>
+                                <td>{{ reg.company.job_title }}</td>
+                                <td>
+                                    {% if reg.status == 'applied' %}
+                                        <span class="badge bg-info">Applied</span>
+                                    {% elif reg.status == 'shortlisted' %}
+                                        <span class="badge bg-warning">Shortlisted</span>
+                                    {% elif reg.status == 'selected' %}
+                                        <span class="badge bg-success">Selected</span>
+                                    {% elif reg.status == 'rejected' %}
+                                        <span class="badge bg-danger">Rejected</span>
+                                    {% elif reg.status == 'placed' %}
+                                        <span class="badge bg-success">Placed</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ reg.registered_at|date:"d M Y, h:i A" }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="text-muted">You haven't registered for any companies yet.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

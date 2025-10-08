@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+
+{% block title %}Placement Statistics{% endblock %}
+
+{% block content %}
+<h2 class="mb-4"><i class="fas fa-chart-pie"></i> Placement Statistics</h2>
+
+<!-- Overall Statistics -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card text-white bg-primary">
+            <div class="card-body">
+                <h5 class="card-title">Total Students</h5>
+                <h2>{{ total_students }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-success">
+            <div class="card-body">
+                <h5 class="card-title">Placed Students</h5>
+                <h2>{{ placed_students }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-info">
+            <div class="card-body">
+                <h5 class="card-title">Total Companies</h5>
+                <h2>{{ total_companies }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-warning">
+            <div class="card-body">
+                <h5 class="card-title">Placement Rate</h5>
+                <h2>{{ placement_percentage }}%</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Branch-wise Statistics -->
+<div class="card mb-4">
+    <div class="card-header bg-primary text-white">
+        <h5><i class="fas fa-graduation-cap"></i> Branch-wise Placement Statistics</h5>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Branch</th>
+                        <th>Total Students</th>
+                        <th>Placed Students</th>
+                        <th>Placement Rate</th>
+                        <th>Progress</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for branch, stats in branch_stats.items %}
+                        <tr>
+                            <td><strong>{{ branch }}</strong></td>
+                            <td>{{ stats.total }}</td>
+                            <td>{{ stats.placed }}</td>
+                            <td>{{ stats.percentage }}%</td>
+                            <td>
+                                <div class="progress" style="height: 25px;">
+                                    <div class="progress-bar bg-success" role="progressbar" 
+                                         style="width: {{ stats.percentage }}%">
+                                        {{ stats.percentage }}%
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- College-wise Statistics -->
+<div class="card">
+    <div class="card-header bg-success text-white">
+        <h5><i class="fas fa-school"></i> College-wise Placement Statistics</h5>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>College</th>
+                        <th>Total Students</th>
+                        <th>Placed Students</th>
+                        <th>Placement Rate</th>
+                        <th>Progress</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for college in college_stats %}
+                        <tr>
+                            <td><strong>{{ college.name }}</strong></td>
+                            <td>{{ college.total }}</td>
+                            <td>{{ college.placed }}</td>
+                            <td>{{ college.percentage }}%</td>
+                            <td>
+                                <div class="progress" style="height: 25px;">
+                                    <div class="progress-bar bg-info" role="progressbar" 
+                                         style="width: {{ college.percentage }}%">
+                                        {{ college.percentage }}%
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

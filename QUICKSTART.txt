@@ -1,0 +1,101 @@
+╔════════════════════════════════════════════════════════════════╗
+║   POLYTECHNIC PLACEMENT MANAGEMENT SYSTEM - QUICK START       ║
+╚════════════════════════════════════════════════════════════════╝
+
+📋 QUICK SETUP (5 MINUTES)
+═══════════════════════════════════════════════════════════════
+
+Step 1: Install Dependencies
+────────────────────────────
+pip install -r requirements.txt
+
+Step 2: Run Database Setup
+────────────────────────────
+python manage.py migrate
+
+Step 3: Create Initial Data
+────────────────────────────
+python populate_data.py
+
+Step 4: Start Server
+────────────────────────────
+python manage.py runserver
+
+Step 5: Open Browser
+────────────────────────────
+Visit: http://127.0.0.1:8000/
+
+
+🔑 LOGIN CREDENTIALS
+═══════════════════════════════════════════════════════════════
+
+Administrator:
+  Username: admin
+  Password: admin123
+
+Placement Officer:
+  Username: placement_officer
+  Password: officer123
+
+Students:
+  Register via "Student Registration" link
+
+
+🎯 FIRST STEPS AFTER LOGIN
+═══════════════════════════════════════════════════════════════
+
+As Placement Officer:
+1. Approve student registrations (Manage Students)
+2. Add companies (Add New Company)
+3. View registrations and update status
+4. Generate reports
+
+As Student:
+1. Wait for approval from Placement Officer
+2. View available placements on dashboard
+3. Register for eligible companies
+4. Track application status
+
+
+📊 KEY FEATURES
+═══════════════════════════════════════════════════════════════
+
+✓ 53 Polytechnic Colleges Pre-loaded
+✓ Multi-branch Support (8 Engineering Branches)
+✓ Automatic Eligibility Checking
+✓ PDF & Excel Report Generation
+✓ Real-time Status Tracking
+✓ Comprehensive Statistics Dashboard
+
+
+🔧 TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════
+
+Problem: Port 8000 already in use
+Solution: python manage.py runserver 8080
+
+Problem: Module not found
+Solution: pip install -r requirements.txt
+
+Problem: Database error
+Solution: Delete db.sqlite3 and re-run migrations
+
+
+📚 DOCUMENTATION
+═══════════════════════════════════════════════════════════════
+
+For detailed documentation, see: README.md
+For technical details, see code comments
+
+
+💡 QUICK TIPS
+═══════════════════════════════════════════════════════════════
+
+• Use admin panel (/admin/) for advanced management
+• Export reports before making bulk changes
+• Regularly backup the database (db.sqlite3)
+• Change default passwords in production
+
+
+🎓 ENJOY MANAGING PLACEMENTS!
+═══════════════════════════════════════════════════════════════

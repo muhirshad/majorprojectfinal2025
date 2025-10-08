@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Pending Approval{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-8">
+        <div class="alert alert-warning text-center">
+            <h3><i class="fas fa-clock"></i> Your Account is Pending Approval</h3>
+            <hr>
+            <p class="lead">Thank you for registering with the Polytechnic Placement Management System!</p>
+            <p>Your account is currently being reviewed by the Placement Officer. You will be able to access all features once your account is approved.</p>
+            
+            <div class="card mt-4">
+                <div class="card-body">
+                    <h5>Your Registration Details:</h5>
+                    <p><strong>PRN:</strong> {{ student.prn_number }}</p>
+                    <p><strong>Name:</strong> {{ student.full_name }}</p>
+                    <p><strong>College:</strong> {{ student.college.name }}</p>
+                    <p><strong>Branch:</strong> {{ student.get_branch_display }}</p>
+                    <p><strong>Status:</strong> 
+                        {% if student.status == 'pending' %}
+                            <span class="badge bg-warning">Pending Approval</span>
+                        {% elif student.status == 'rejected' %}
+                            <span class="badge bg-danger">Rejected</span>
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+            
+            <p class="mt-3">Please check back later or contact the Placement Officer for more information.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

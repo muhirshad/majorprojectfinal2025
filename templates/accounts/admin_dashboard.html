@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<h2 class="mb-4"><i class="fas fa-tachometer-alt"></i> Admin Dashboard</h2>
+
+<!-- Statistics Cards -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card text-white bg-primary">
+            <div class="card-body">
+                <h5 class="card-title"><i class="fas fa-users"></i> Total Students</h5>
+                <h2>{{ total_students }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-success">
+            <div class="card-body">
+                <h5 class="card-title"><i class="fas fa-user-check"></i> Placed Students</h5>
+                <h2>{{ total_placed }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-info">
+            <div class="card-body">
+                <h5 class="card-title"><i class="fas fa-building"></i> Total Companies</h5>
+                <h2>{{ total_companies }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-warning">
+            <div class="card-body">
+                <h5 class="card-title"><i class="fas fa-school"></i> Total Colleges</h5>
+                <h2>{{ total_colleges }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Additional Statistics -->
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-warning text-white">
+                <h5><i class="fas fa-clock"></i> Pending Approvals</h5>
+            </div>
+            <div class="card-body">
+                <h3>{{ pending_students }}</h3>
+                <p>Students waiting for approval</p>
+                <a href="{% url 'accounts:manage_students' %}?status=pending" class="btn btn-warning">
+                    <i class="fas fa-eye"></i> View Pending Students
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5><i class="fas fa-chart-line"></i> Active Companies</h5>
+            </div>
+            <div class="card-body">
+                <h3>{{ active_companies }}</h3>
+                <p>Companies currently hiring</p>
+                <a href="{% url 'placements:company_list' %}" class="btn btn-success">
+                    <i class="fas fa-eye"></i> View Companies
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="card mb-4">
+    <div class="card-header bg-primary text-white">
+        <h5><i class="fas fa-bolt"></i> Quick Actions</h5>
+    </div>
+    <div class="card-body">
+        <a href="{% url 'accounts:manage_students' %}" class="btn btn-info me-2">
+            <i class="fas fa-users"></i> Manage Students
+        </a>
+        <a href="{% url 'placements:company_list' %}" class="btn btn-primary me-2">
+            <i class="fas fa-building"></i> View Companies
+        </a>
+        <a href="{% url 'reports:generate_report' %}" class="btn btn-warning me-2">
+            <i class="fas fa-chart-bar"></i> Generate Reports
+        </a>
+        <a href="{% url 'reports:placement_statistics' %}" class="btn btn-success">
+            <i class="fas fa-chart-pie"></i> View Statistics
+        </a>
+    </div>
+</div>
+
+<!-- Placement Overview -->
+<div class="card">
+    <div class="card-header bg-info text-white">
+        <h5><i class="fas fa-chart-pie"></i> Placement Overview</h5>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <h6>Placement Rate</h6>
+                <div class="progress" style="height: 30px;">
+                    {% widthratio total_placed total_students 100 as placement_percentage %}
+                    <div class="progress-bar bg-success" role="progressbar" 
+                         style="width: {{ placement_percentage }}%">
+                        {{ placement_percentage }}%
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 text-center">
+                <h6>System Health</h6>
+                <span class="badge bg-success" style="font-size: 1.2em;">
+                    <i class="fas fa-check-circle"></i> All Systems Operational
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ company.company_name }} - Details{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fas fa-building"></i> {{ company.company_name }}</h2>
+    <div>
+        <a href="{% url 'reports:download_company_registrations_excel' company.id %}" 
+           class="btn btn-success">
+            <i class="fas fa-file-excel"></i> Export Excel
+        </a>
+        <a href="{% url 'reports:download_company_registrations_pdf' company.id %}" 
+           class="btn btn-danger">
+            <i class="fas fa-file-pdf"></i> Export PDF
+        </a>
+        <a href="{% url 'placements:company_list' %}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Back
+        </a>
+    </div>
+</div>
+
+<!-- Company Details -->
+<div class="card mb-4">
+    <div class="card-header bg-primary text-white">
+        <h5><i class="fas fa-info-circle"></i> Company Details</h5>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <p><strong>Job Title:</strong> {{ company.job_title }}</p>
+                <p><strong>Package Offered:</strong> {{ company.package_offered|default:"Not specified" }}</p>
+                <p><strong>Job Location:</strong> {{ company.job_location|default:"Not specified" }}</p>
+                <p><strong>Minimum CGPA:</strong> {{ company.minimum_cgpa }}</p>
+            </div>
+            <div class="col-md-6">
+                <p><strong>Eligible Branches:</strong> {{ company.eligible_branches }}</p>
+                <p><strong>Papers Cleared Required:</strong> 
+                    {% if company.papers_cleared_required %}Yes{% else %}No{% endif %}
+                </p>
+                <p><strong>Registration Deadline:</strong> {{ company.registration_deadline }}</p>
+                <p><strong>Interview Date:</strong> {{ company.interview_date|default:"Not scheduled" }}</p>
+            </div>
+        </div>
+        <hr>
+        <p><strong>Job Description:</strong></p>
+        <p>{{ company.job_description }}</p>
+    </div>
+</div>
+
+<!-- Registered Students -->
+<div class="card">
+    <div class="card-header bg-success text-white">
+        <h5><i class="fas fa-users"></i> Registered Students ({{ registrations.count }})</h5>
+    </div>
+    <div class="card-body">
+        {% if registrations %}
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>PRN</th>
+                            <th>Name</th>
+                            <th>College</th>
+                            <th>Branch</th>
+                            <th>CGPA</th>
+                            <th>Mobile</th>
+                            <th>Status</th>
+                            <th>Registered On</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for reg in registrations %}
+                            <tr>
+                                <td>{{ reg.student.prn_number }}</td>
+                                <td>{{ reg.student.full_name }}</td>
+                                <td>{{ reg.student.college.name }}</td>
+                                <td>{{ reg.student.get_branch_display }}</td>
+                                <td>{{ reg.student.total_cgpa }}</td>
+                                <td>{{ reg.student.mobile }}</td>
+                                <td>
+                                    {% if reg.status == 'applied' %}
+                                        <span class="badge bg-info">Applied</span>
+                                    {% elif reg.status == 'shortlisted' %}
+                                        <span class="badge bg-warning">Shortlisted</span>
+                                    {% elif reg.status == 'selected' %}
+                                        <span class="badge bg-success">Selected</span>
+                                    {% elif reg.status == 'rejected' %}
+                                        <span class="badge bg-danger">Rejected</span>
+                                    {% elif reg.status == 'placed' %}
+                                        <span class="badge bg-success">Placed</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ reg.registered_at|date:"d M Y" }}</td>
+                                <td>
+                                    <a href="{% url 'placements:update_registration_status' reg.id %}" 
+                                       class="btn btn-sm btn-warning">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    {% if reg.student.resume %}
+                                        <a href="{{ reg.student.resume.url }}" target="_blank" 
+                                           class="btn btn-sm btn-info">
+                                            <i class="fas fa-file-pdf"></i>
+                                        </a>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="text-muted">No students have registered for this company yet.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

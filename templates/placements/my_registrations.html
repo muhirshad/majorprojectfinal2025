@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}My Registrations{% endblock %}
+
+{% block content %}
+<h2 class="mb-4"><i class="fas fa-clipboard-list"></i> My Company Registrations</h2>
+
+<div class="card">
+    <div class="card-body">
+        {% if registrations %}
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Company</th>
+                            <th>Job Title</th>
+                            <th>Package</th>
+                            <th>Location</th>
+                            <th>Status</th>
+                            <th>Registered On</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for reg in registrations %}
+                            <tr>
+                                <td>{{ reg.company.company_name }}</td>
+                                <td>{{ reg.company.job_title }}</td>
+                                <td>{{ reg.company.package_offered|default:"N/A" }}</td>
+                                <td>{{ reg.company.job_location|default:"N/A" }}</td>
+                                <td>
+                                    {% if reg.status == 'applied' %}
+                                        <span class="badge bg-info">Applied</span>
+                                    {% elif reg.status == 'shortlisted' %}
+                                        <span class="badge bg-warning">Shortlisted</span>
+                                    {% elif reg.status == 'selected' %}
+                                        <span class="badge bg-success">Selected</span>
+                                    {% elif reg.status == 'rejected' %}
+                                        <span class="badge bg-danger">Rejected</span>
+                                    {% elif reg.status == 'placed' %}
+                                        <span class="badge bg-success"><i class="fas fa-trophy"></i> Placed</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ reg.registered_at|date:"d M Y" }}</td>
+                                <td>{{ reg.notes|default:"-" }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="alert alert-info text-center">
+                <h5><i class="fas fa-info-circle"></i> No Registrations Yet</h5>
+                <p>You haven't registered for any companies yet. Check your dashboard for available opportunities!</p>
+                <a href="{% url 'accounts:dashboard' %}" class="btn btn-primary">
+                    <i class="fas fa-search"></i> View Available Companies
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

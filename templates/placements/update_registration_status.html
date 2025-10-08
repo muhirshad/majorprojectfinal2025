@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Update Registration Status{% endblock %}
+
+{% block content %}
+<h2 class="mb-4"><i class="fas fa-edit"></i> Update Registration Status</h2>
+
+<div class="card mb-4">
+    <div class="card-header bg-info text-white">
+        <h5><i class="fas fa-info-circle"></i> Registration Details</h5>
+    </div>
+    <div class="card-body">
+        <p><strong>Student:</strong> {{ registration.student.full_name }} ({{ registration.student.prn_number }})</p>
+        <p><strong>Company:</strong> {{ registration.company.company_name }}</p>
+        <p><strong>Job Title:</strong> {{ registration.company.job_title }}</p>
+        <p><strong>Registered On:</strong> {{ registration.registered_at|date:"d M Y, h:i A" }}</p>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header bg-warning text-white">
+        <h5><i class="fas fa-edit"></i> Update Status</h5>
+    </div>
+    <div class="card-body">
+        <form method="POST">
+            {% csrf_token %}
+            
+            <div class="mb-3">
+                {{ form.status.label_tag }}
+                {{ form.status }}
+                {% if form.status.errors %}
+                    <div class="text-danger">{{ form.status.errors }}</div>
+                {% endif %}
+            </div>
+            
+            <div class="mb-3">
+                {{ form.notes.label_tag }}
+                {{ form.notes }}
+                {% if form.notes.errors %}
+                    <div class="text-danger">{{ form.notes.errors }}</div>
+                {% endif %}
+            </div>
+            
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-success">
+                    <i class="fas fa-save"></i> Update Status
+                </button>
+                <a href="{% url 'placements:company_detail' registration.company.id %}" class="btn btn-secondary">
+                    <i class="fas fa-times"></i> Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

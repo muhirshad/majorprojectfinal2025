@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+
+{% block title %}Generate Reports{% endblock %}
+
+{% block content %}
+<h2 class="mb-4"><i class="fas fa-chart-bar"></i> Generate Reports</h2>
+
+<!-- Students Report -->
+<div class="card mb-4">
+    <div class="card-header bg-primary text-white">
+        <h5><i class="fas fa-users"></i> Students Report</h5>
+    </div>
+    <div class="card-body">
+        <form method="GET" action="{% url 'reports:download_students_excel' %}" target="_blank" class="mb-3">
+            <div class="row">
+                <div class="col-md-3">
+                    <label class="form-label">College</label>
+                    <select name="college" class="form-control">
+                        <option value="">All Colleges</option>
+                        {% for college in colleges %}
+                            <option value="{{ college.id }}">{{ college.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Branch</label>
+                    <select name="branch" class="form-control">
+                        <option value="">All Branches</option>
+                        <option value="computer">Computer Engineering</option>
+                        <option value="mechanical">Mechanical Engineering</option>
+                        <option value="civil">Civil Engineering</option>
+                        <option value="electrical">Electrical Engineering</option>
+                        <option value="electronics">Electronics Engineering</option>
+                        <option value="it">Information Technology</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Status</label>
+                    <select name="status" class="form-control">
+                        <option value="">All</option>
+                        <option value="pending">Pending</option>
+                        <option value="approved">Approved</option>
+                        <option value="rejected">Rejected</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">&nbsp;</label>
+                    <button type="submit" class="btn btn-success w-100">
+                        <i class="fas fa-file-excel"></i> Download Excel
+                    </button>
+                </div>
+            </div>
+        </form>
+        
+        <form method="GET" action="{% url 'reports:download_students_pdf' %}" target="_blank">
+            <div class="row">
+                <div class="col-md-3">
+                    <select name="college" class="form-control">
+                        <option value="">All Colleges</option>
+                        {% for college in colleges %}
+                            <option value="{{ college.id }}">{{ college.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <select name="branch" class="form-control">
+                        <option value="">All Branches</option>
+                        <option value="computer">Computer Engineering</option>
+                        <option value="mechanical">Mechanical Engineering</option>
+                        <option value="civil">Civil Engineering</option>
+                        <option value="electrical">Electrical Engineering</option>
+                        <option value="electronics">Electronics Engineering</option>
+                        <option value="it">Information Technology</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <select name="status" class="form-control">
+                        <option value="">All</option>
+                        <option value="pending">Pending</option>
+                        <option value="approved">Approved</option>
+                        <option value="rejected">Rejected</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <button type="submit" class="btn btn-danger w-100">
+                        <i class="fas fa-file-pdf"></i> Download PDF
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Company-wise Reports -->
+<div class="card mb-4">
+    <div class="card-header bg-success text-white">
+        <h5><i class="fas fa-building"></i> Company-wise Registration Reports</h5>
+    </div>
+    <div class="card-body">
+        <p>To download company-specific reports, go to the company details page and use the export buttons.</p>
+        <a href="{% url 'placements:company_list' %}" class="btn btn-success">
+            <i class="fas fa-building"></i> View Companies
+        </a>
+    </div>
+</div>
+
+<!-- Placement Statistics -->
+<div class="card">
+    <div class="card-header bg-info text-white">
+        <h5><i class="fas fa-chart-pie"></i> Placement Statistics</h5>
+    </div>
+    <div class="card-body">
+        <p>View comprehensive placement statistics including college-wise and branch-wise data.</p>
+        <a href="{% url 'reports:placement_statistics' %}" class="btn btn-info">
+            <i class="fas fa-chart-bar"></i> View Statistics
+        </a>
+    </div>
+</div>
+{% endblock %}

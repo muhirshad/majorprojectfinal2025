@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Company Registrations Report</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .company-info {
+            background-color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th {
+            background-color: #27ae60;
+            color: white;
+            padding: 10px;
+            text-align: left;
+        }
+        td {
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+    <h1>Polytechnic Placement Management System</h1>
+    <h2>Company Registration Report</h2>
+    
+    <div class="company-info">
+        <h3>{{ company.company_name }}</h3>
+        <p><strong>Job Title:</strong> {{ company.job_title }}</p>
+        <p><strong>Package:</strong> {{ company.package_offered|default:"Not specified" }}</p>
+        <p><strong>Location:</strong> {{ company.job_location|default:"Not specified" }}</p>
+        <p><strong>Total Registrations:</strong> {{ registrations.count }}</p>
+        <p><strong>Generated on:</strong> {% now "d M Y, h:i A" %}</p>
+    </div>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>PRN</th>
+                <th>Name</th>
+                <th>College</th>
+                <th>Branch</th>
+                <th>CGPA</th>
+                <th>Mobile</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for reg in registrations %}
+                <tr>
+                    <td>{{ reg.student.prn_number }}</td>
+                    <td>{{ reg.student.full_name }}</td>
+                    <td>{{ reg.student.college.name }}</td>
+                    <td>{{ reg.student.get_branch_display }}</td>
+                    <td>{{ reg.student.total_cgpa }}</td>
+                    <td>{{ reg.student.mobile }}</td>
+                    <td>{{ reg.get_status_display }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
